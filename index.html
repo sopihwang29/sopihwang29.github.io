@@ -3,249 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sophia Hwang | Electrical Engineering Portfolio</title>
-  <meta name="description" content="Sophia Hwang: Harvard electrical engineering student building hardware and software. Projects, research, and coursework." />
+  <title>Sophia Hwang | Electrical Engineering</title>
+  <meta
+    name="description"
+    content="Sophia Hwang's electrical engineering portfolio: hardware, embedded systems, research, and software projects."
+  />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="nav">
-    <a href="#top" class="logo">sophia<span>.</span></a>
-    <nav>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top">Sophia Hwang</a>
+
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#research">Research</a>
       <a href="#courses">Courses</a>
-      <a href="#beyond">Beyond the lab</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="themeToggle" class="toggle" aria-label="Switch theme">
-      <span class="dot"></span><span class="label">blue</span>
-    </button>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-text reveal">
-        <p class="eyebrow">Harvard '29 · Electrical Engineering</p>
-        <h1>Hi, I'm <span class="grad">Sophia Hwang</span></h1>
-        <p class="lead">
-          I study electrical engineering and math, and I love building things where
-          hardware meets software: processors on FPGAs, embedded games, robots, and
-          research tools. Take a look around.
+    <section class="intro">
+    <p class="eyebrow">Harvard ’29</p>
+    <h1>Sophia Hwang</h1>
+    <p class="intro-details">
+      B.S. Electrical Engineering
+      <span>·</span> Secondary Field in Mathematical Sciences
+    </p>
+    <p class="intro-copy">
+      I’m interested in computer architecture, digital design, and embedded
+      systems. This site features projects and research I’ve worked on.
+    </p>
+  </section>
+
+    <section id="projects" class="projects-section">
+      <div class="section-heading">
+        <h2>Projects</h2>
+        <p>Hardware, software, and mechanical design.</p>
+      </div>
+
+      <div class="work-list">
+        <article class="work-item">
+          <div class="work-meta">
+            <span>01</span>
+            <p>SystemVerilog · FPGA</p>
+            <p>Fall 2026</p>
+          </div>
+          <div class="work-content">
+            <h3>
+              <a href="projects/mips-processor.html">Multicycle MIPS Processor</a>
+            </h3>
+            <p>
+              A multicycle MIPS processor designed in SystemVerilog, verified
+              in Vivado, and implemented on an FPGA.
+            </p>
+            <div class="work-tags">
+              <span>Computer architecture</span>
+              <span>Vivado</span>
+              <span>FPGA</span>
+            </div>
+            <a class="text-link" href="projects/mips-processor.html">
+              Project details <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">
+            <span>02</span>
+            <p>C++ · Embedded</p>
+            <p>Apr – May 2026</p>
+          </div>
+          <div class="work-content">
+            <h3>
+              <a href="projects/piano-man.html">Piano Man</a>
+            </h3>
+            <p>
+              A real-time arcade game built with an Arduino MKR Zero and ESP32.
+              The project combines physical inputs, LEDs, audio, and Wi-Fi.
+            </p>
+            <div class="work-tags">
+              <span>Arduino</span>
+              <span>ESP32</span>
+              <span>Real-time systems</span>
+            </div>
+            <a class="text-link" href="projects/piano-man.html">
+              Project details <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-meta">
+            <span>03</span>
+            <p>SolidWorks · Mechanical design</p>
+            <p>Sep – Dec 2025</p>
+          </div>
+          <div class="work-content">
+            <h3>
+              <a href="projects/robot.html">Robo Rudolph: ES51 Turf Wars Robot</a>
+            </h3>
+            <p>
+              A robot designed to climb inclines, pick up objects, and place
+              them on platforms. Designed in SolidWorks for a points-based
+              challenge.
+            </p>
+            <div class="work-tags">
+              <span>CAD</span>
+              <span>Mechanical design</span>
+            </div>
+            <a class="text-link" href="projects/robot.html">
+              Project details <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="small-projects">
+      <div class="section-heading">
+        <h2>More projects</h2>
+      </div>
+
+      <article class="small-work-item">
+        <div>
+          <p class="small-meta">Web development · Nov – Dec 2025</p>
+          <h3><a href="projects/matcha-brewer.html">Matcha Brewer</a></h3>
+        </div>
+        <p>
+          A full-stack website for logging drink creations, playing a whisking
+          game, and completing missions.
         </p>
-        <div class="chips">
-          <span>SystemVerilog</span><span>FPGA</span><span>Python</span><span>C++</span><span>SolidWorks</span>
-        </div>
-        <div class="cta">
-          <a class="btn primary" href="#projects">See my projects</a>
-          <a class="btn ghost" href="#research">Research</a>
-        </div>
-      </div>
+        <a
+          class="text-link"
+          href="projects/matcha-brewer.html"
+          aria-label="View Matcha Brewer project"
+        >
+          View <span aria-hidden="true">↗</span>
+        </a>
+      </article>
 
-      <div class="hero-photo reveal">
-        <div class="photo-frame">
-          <!-- Put your photo at images/sophia.jpg -->
-          <img src="images/sophia.jpg" alt="Sophia Hwang" onerror="this.style.display='none'" />
-          <span class="photo-fallback">SH</span>
+      <article class="small-work-item">
+        <div>
+          <p class="small-meta">Computer systems · 2023–2024</p>
+          <h3><a href="projects/nand2tetris.html">Nand2Tetris: General Purpose Computer</a></h3>
         </div>
-        <div class="float-tag t1">Electrical Eng.</div>
-        <div class="float-tag t2">Math secondary</div>
-        <div class="float-tag t3">Cellist 🎻</div>
-      </div>
+        <p>
+          A computer hardware platform and software stack built from a single
+          NAND gate.
+        </p>
+        <a
+          class="text-link"
+          href="projects/nand2tetris.html"
+          aria-label="View Ground-Up Computer project"
+        >
+          View <span aria-hidden="true">↗</span>
+        </a>
+      </article>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <h2 class="reveal">Projects</h2>
-      <p class="sub reveal">Click any project for the full story, photos, and code.</p>
-
-      <div class="filters reveal">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="hardware">Hardware</button>
-        <button class="filter" data-filter="software">Software</button>
-        <button class="filter" data-filter="mechanical">Mechanical</button>
+    <section id="research" class="research-section">
+      <div class="section-heading">
+        <h2>Research</h2>
+        <p>Digital hardware and neural data analysis.</p>
       </div>
 
-      <div class="grid" id="projectGrid">
-        <a class="card tilt reveal" href="projects/mips-processor.html" data-cat="hardware">
-          <div class="thumb t-e">
-            <img src="images/mips.jpg" alt="" onerror="this.remove()" />
-            <span class="emoji">🧠</span>
-          </div>
-          <div class="body">
-            <p class="meta">Fall 2026 · Computing Hardware</p>
-            <h3>Multicycle MIPS Processor</h3>
-            <p>A multicycle MIPS processor designed in SystemVerilog, verified in Vivado, and implemented on an FPGA.</p>
-            <div class="tags"><span>SystemVerilog</span><span>Vivado</span><span>FPGA</span></div>
-            <span class="view">View project <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="card tilt reveal" href="projects/piano-man.html" data-cat="hardware software">
-          <div class="thumb t-a">
-            <img src="images/piano-man.jpg" alt="" onerror="this.remove()" />
-            <span class="emoji">🎹</span>
-          </div>
-          <div class="body">
-            <p class="meta">Apr – May 2026 · Embedded</p>
-            <h3>Tempo Tiles</h3>
-            <p>A real-time arcade game inspired by Piano Tiles, built on an Arduino MKR Zero and ESP32 with physical inputs, LEDs, audio, and Wi-Fi.</p>
-            <div class="tags"><span>C++</span><span>Arduino</span><span>ESP32</span><span>Wi-Fi</span></div>
-            <span class="view">View project <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="card tilt reveal" href="projects/robot.html" data-cat="mechanical hardware">
-          <div class="thumb t-b">
-            <img src="images/robot.jpg" alt="" onerror="this.remove()" />
-            <span class="emoji">🤖</span>
-          </div>
-          <div class="body">
-            <p class="meta">Sep – Dec 2025 · Mechanical</p>
-            <h3>ClimbBot</h3>
-            <p>A SolidWorks-designed robot that climbs inclines, picks up different objects, and places them on platforms to score points.</p>
-            <div class="tags"><span>SolidWorks</span><span>CAD</span><span>Design</span></div>
-            <span class="view">View project <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="card tilt reveal" href="projects/matcha-brewer.html" data-cat="software">
-          <div class="thumb t-c">
-            <img src="images/matcha.jpg" alt="" onerror="this.remove()" />
-            <span class="emoji">🍵</span>
-          </div>
-          <div class="body">
-            <p class="meta">Nov – Dec 2025 · Web</p>
-            <h3>Matcha Brewer</h3>
-            <p>A website where users log new drink creations, play a whisking game, and complete missions. Full stack, with accounts and a database.</p>
-            <div class="tags"><span>Python</span><span>JavaScript</span><span>SQL</span><span>Jinja</span></div>
-            <span class="view">View project <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="card tilt reveal" href="projects/nand2tetris.html" data-cat="hardware software">
-          <div class="thumb t-d">
-            <img src="images/nand2tetris.jpg" alt="" onerror="this.remove()" />
-            <span class="emoji">💾</span>
-          </div>
-          <div class="body">
-            <p class="meta">Sep 2023 – Jun 2024 · Nand2Tetris</p>
-            <h3>Ground-Up Computer</h3>
-            <p>A general-purpose computer's hardware platform and software stack, built from a single NAND gate.</p>
-            <div class="tags"><span>Hack Assembly</span><span>Jack</span><span>Python</span></div>
-            <span class="view">View project <i>→</i></span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research">
-      <h2 class="reveal">Research</h2>
-      <p class="sub reveal">Hardware and neuroscience, from chips to cells.</p>
-
-      <div class="courses">
-        <div class="course reveal">
-          <span class="badge">Starting soon</span>
-          <h3>Harvard Silicon-to-Systems Lab</h3>
-          <p class="org">with Prof. David Brooks &amp; Prof. Gu-Yeon Wei</p>
-          <p>I'm joining the lab to work on the Pistil chip, building an FPGA-based implementation of it. It's a natural next step from my processor work in Computing Hardware.</p>
-          <div class="tags"><span>FPGA</span><span>SystemVerilog</span><span>Chip design</span></div>
+      <article class="research-item">
+        <div class="work-meta">
+          <p>Starting soon</p>
+          <p>Harvard</p>
         </div>
-        <div class="course reveal">
-          <span class="badge">Summer 2026</span>
+        <div class="work-content">
+          <h3>Silicon-to-Systems Lab</h3>
+          <p class="research-advisor">
+            With Prof. David Brooks and Prof. Gu-Yeon Wei
+          </p>
+          <p>
+            I’m joining the lab to work on the Pistil chip, building an
+            FPGA-based implementation. This follows my processor work in
+            Computing Hardware.
+          </p>
+          <div class="work-tags">
+            <span>FPGA</span>
+            <span>SystemVerilog</span>
+            <span>Chip design</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="research-item">
+        <div class="work-meta">
+          <p>Summer 2026</p>
+          <p>Student researcher</p>
+        </div>
+        <div class="work-content">
           <h3>Donhee Ham Research Group</h3>
-          <p class="org">Harvard · Student Researcher</p>
-          <p>Developed a Python spike-sorting package (Kilosort4) and a spike-triggered average (STA) pipeline to analyze intracellular and extracellular neuronal recordings from a 4,096-electrode CMOS microhole array.</p>
-          <div class="tags"><span>Python</span><span>Kilosort4</span><span>Neuroscience</span><span>CMOS arrays</span></div>
+          <p>
+            Developed a Python spike-sorting package using Kilosort4 and a
+            spike-triggered average pipeline to analyze neuronal recordings
+            from a 4,096-electrode CMOS microhole array.
+          </p>
+          <div class="work-tags">
+            <span>Python</span>
+            <span>Kilosort4</span>
+            <span>Neuroscience</span>
+          </div>
         </div>
-      </div>
+      </article>
     </section>
 
-    <!-- COURSES -->
-    <section id="courses">
-      <h2 class="reveal">Courses</h2>
-      <p class="sub reveal">What I'm studying and what I built along the way.</p>
+    <section id="courses" class="courses-section">
+      <div class="section-heading">
+        <h2>Selected coursework</h2>
+        <p>Courses and projects that have shaped what I build.</p>
+      </div>
 
-      <div class="courses">
-        <div class="course reveal">
-          <span class="badge">In progress</span>
+      <div class="course-list">
+        <article class="course-item">
           <h3>Computing Hardware</h3>
-          <p>Designing a MIPS processor with SystemVerilog, Vivado, and FPGAs.</p>
-          <div class="tags"><span>SystemVerilog</span><span>Vivado</span><a class="mini" href="projects/mips-processor.html">→ MIPS Processor</a></div>
-        </div>
-        <div class="course reveal">
-          <span class="badge">In progress</span>
+          <p>SystemVerilog, processor design, Vivado, and FPGA implementation.</p>
+          <a class="text-link" href="projects/mips-processor.html">
+            MIPS processor <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="course-item">
           <h3>Circuits, Devices, and Transduction</h3>
           <p>Analog circuits and devices, with hands-on lab work.</p>
-          <div class="tags"><span>LTspice</span><span>Oscilloscopes</span><span>Lab</span></div>
-        </div>
-        <div class="course reveal">
+        </article>
+
+        <article class="course-item">
           <h3>Computer Aided Machine Design</h3>
-          <p>Designing and CAD-modeling mechanisms. Project: the climbing, object-placing robot.</p>
-          <div class="tags"><span>SolidWorks</span><a class="mini" href="projects/robot.html">→ ClimbBot</a></div>
-        </div>
-        <div class="course reveal">
+          <p>CAD modeling and mechanical design.</p>
+          <a class="text-link" href="projects/robot.html">
+            ClimbBot <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="course-item">
           <h3>Introduction to Computer Science</h3>
-          <p>Programming, algorithms, and web development. Project: Matcha Brewer.</p>
-          <div class="tags"><span>Python</span><span>SQL</span><a class="mini" href="projects/matcha-brewer.html">→ Matcha Brewer</a></div>
-        </div>
-        <div class="course reveal">
+          <p>Programming, algorithms, and web development.</p>
+          <a class="text-link" href="projects/matcha-brewer.html">
+            Matcha Brewer <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="course-item">
           <h3>Introduction to Electrical Engineering</h3>
-          <p>Foundations of electrical engineering that led into circuits and hardware.</p>
-          <div class="tags"><span>Circuits</span><span>Electronics</span></div>
-        </div>
+          <p>Foundations of electrical engineering, circuits, and electronics.</p>
+        </article>
       </div>
     </section>
 
-    <!-- BEYOND THE LAB -->
-    <section id="beyond">
-      <h2 class="reveal">Beyond the lab</h2>
-      <p class="sub reveal">A little about the rest of me.</p>
-
-      <div class="beyond reveal">
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="cello" role="tab">🎻 Cello</button>
-          <button class="tab" data-tab="matcha" role="tab">🍵 Matcha</button>
-        </div>
-
-        <div class="tab-panel active" id="tab-cello">
-          <div class="music-text">
-            <p>I've played cello since 2014. I'm in the Harvard-Radcliffe Orchestra and have previously played with the Manhattan School of Music Precollege, New York Youth Symphony, and Boston University Tanglewood Institute Young Artists Orchestra.</p>
-            <p>Highlights: performing at Carnegie Hall's Stern Auditorium, Neidorff-Karpati Hall, and Ozawa Hall at Tanglewood.</p>
-            <!-- To add a recording: <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
-          </div>
-          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-
-        <div class="tab-panel" id="tab-matcha">
-          <div class="music-text">
-            <p>Matcha is a big part of my life, which is how Matcha Brewer was born. I like experimenting with new drink combinations and getting the whisk technique just right.</p>
-          </div>
-          <div class="matcha-art" aria-hidden="true">🍵</div>
-        </div>
+    <section id="contact" class="contact-section">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Contact</h2>
+        <p>
+          I’m happy to talk about hardware, research, or future projects.
+        </p>
       </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact reveal">
-      <h2>Let's build something</h2>
-      <p>Happy to talk about hardware, research, or matcha.</p>
-      <div class="cta center">
-        <a class="btn primary" href="mailto:sophiahwang@college.harvard.edu">Email me</a>
-        <a class="btn ghost" href="https://github.com/sopihwang29" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/sophia-hwang-05a4752b6" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="contact-links">
+        <a href="mailto:sophiahwang@college.harvard.edu">Email</a>
+        <a href="https://github.com/sopihwang29" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/sophia-hwang-05a4752b6"
+          target="_blank"
+          rel="noopener"
+        >
+          LinkedIn
+        </a>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Sophia Hwang</footer>
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span id="year"></span></span>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

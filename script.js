@@ -1,125 +1,25 @@
-// Shared by index.html and every page in /projects
 (function () {
-  const root = document.documentElement;
   const $ = (selector, context = document) =>
     context.querySelector(selector);
+
   const $$ = (selector, context = document) =>
     [...context.querySelectorAll(selector)];
 
-  // Keep the site blue-only, including if an old pink preference was saved.
-  root.dataset.theme = "blue";
-
-  try {
-    localStorage.setItem("theme", "blue");
-  } catch (error) {
-    // The site still works if browser storage is unavailable.
-  }
-
-  // Hide the old theme toggle if it is still present in the HTML.
-  const themeToggle = $("#themeToggle");
-  if (themeToggle) themeToggle.hidden = true;
+  // Keep the site blue-only.
+  document.documentElement.dataset.theme = "blue";
 
   // Update the footer year.
   const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Scroll reveal, with a fallback for browsers without IntersectionObserver.
-  const revealItems = $$(".reveal");
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach(item => observer.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add("in"));
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
 
-  // Scroll progress bar.
-  const progressBar = $("#progress");
-
-  if (progressBar) {
-    const updateProgress = () => {
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      const progress =
-        scrollableHeight > 0
-          ? (window.scrollY / scrollableHeight) * 100
-          : 0;
-
-      progressBar.style.width = `${progress}%`;
-    };
-
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
-  }
-
-  // Subtle project-card tilt on devices with a mouse.
-  if (window.matchMedia("(hover: hover)").matches) {
-    $$(".tilt").forEach(card => {
-      card.addEventListener("pointermove", event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-        card.style.transform =
-          `perspective(900px) ` +
-          `rotateX(${(-y * 3).toFixed(2)}deg) ` +
-          `rotateY(${(x * 4).toFixed(2)}deg) ` +
-          `translateY(-3px)`;
-      });
-
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  // Project filter buttons.
-  $$(".filter").forEach(button => {
-    button.addEventListener("click", () => {
-      $$(".filter").forEach(filter => {
-        filter.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      const selectedFilter = button.dataset.filter;
-
-      $$("#projectGrid .card").forEach(card => {
-        const categories = (card.dataset.cat || "").split(/\s+/);
-        const shouldShow =
-          selectedFilter === "all" || categories.includes(selectedFilter);
-
-        card.classList.toggle("hide", !shouldShow);
-      });
-    });
+  // Remove old navigation links to the section that was removed.
+  $$('a[href="#beyond"], a[href="../index.html#beyond"]').forEach(link => {
+    link.remove();
   });
 
-  // Cello / Matcha tabs.
-  $$(".tab").forEach(button => {
-    button.addEventListener("click", () => {
-      $$(".tab").forEach(tab => tab.classList.remove("active"));
-      $$(".tab-panel").forEach(panel => panel.classList.remove("active"));
-
-      button.classList.add("active");
-
-      const panel = $(`#tab-${button.dataset.tab}`);
-      if (panel) panel.classList.add("active");
-    });
-  });
-
-  // MIPS multicycle stage explorer.
+  // MIPS processor stage explorer.
   const stageBox = $("#stageDesc");
   const stageButtons = $$(".stage");
 
@@ -145,16 +45,17 @@
       const description = descriptions[button.dataset.stage];
       if (!description) return;
 
-      stageButtons.forEach(stageButton => {
-        const isActive = stageButton === button;
-        stageButton.classList.toggle("active", isActive);
-        stageButton.setAttribute("aria-pressed", String(isActive));
+      stageButtons.forEach(stage => {
+        const active = stage === button;
+        stage.classList.toggle("active", active);
+        stage.setAttribute("aria-pressed", String(active));
       });
 
       stageBox.innerHTML = description;
     };
 
     stageButtons.forEach(button => {
+      button.type = "button";
       button.addEventListener("click", () => showStage(button));
     });
 
@@ -165,7 +66,7 @@
     showStage(initialStage);
   }
 
-  // Remove empty gallery sections after image load/error handlers run.
+  // Remove gallery blocks if all their images failed to load.
   window.addEventListener("load", () => {
     $$(".gallery").forEach(gallery => {
       if (!gallery.querySelector(".shot")) {
