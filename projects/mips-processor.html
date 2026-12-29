@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blue">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,106 +7,82 @@
   <meta name="description" content="A multicycle MIPS processor designed in SystemVerilog, verified in Vivado, and implemented on an FPGA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="nav">
-    <a href="../index.html" class="logo">sophia<span>.</span></a>
-    <nav>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Sophia Hwang</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
       <a href="../index.html#projects">Projects</a>
-      <a href="../index.html#research">Research</a>
-      <a href="../index.html#courses">Courses</a>
-      <a href="../index.html#beyond">Beyond the lab</a>
       <a href="../index.html#contact">Contact</a>
+      <a class="nav-btn" href="../files/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
-    <button id="themeToggle" class="toggle" aria-label="Switch theme">
-      <span class="dot"></span><span class="label">blue</span>
-    </button>
   </header>
 
-  <main class="project-page">
-    <section class="p-hero">
-      <a class="back" href="../index.html#projects">← All projects</a>
-      <div class="p-banner t-e">
-        <img src="../images/mips.jpg" alt="" onerror="this.remove()" />
-        <span class="emoji">🧠</span>
-      </div>
-      <p class="meta">Fall 2026 · Computing Hardware (CS 1410)</p>
+  <main>
+    <!-- ============================ PROJECT HEADER ============================ -->
+    <section class="project-header">
+      <a class="back" href="../index.html#projects">&larr; All projects</a>
+      <p class="label">Fall 2026 · CS 1410 / ECE 141: Computing Hardware</p>
       <h1>Multicycle MIPS Processor</h1>
-      <p class="lead">I designed a multicycle MIPS processor in SystemVerilog, verified it in Vivado, and implemented it on an FPGA.</p>
-      <div class="tags"><span>SystemVerilog</span><span>Vivado</span><span>FPGA</span><span>MIPS</span><span>Computer Architecture</span></div>
-      <div class="cta">
-        <!-- When you have a repo or report, uncomment one of these:
-        <a class="btn primary" href="https://github.com/sopihwang29/REPO_NAME" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn ghost" href="../reports/mips-report.pdf" target="_blank" rel="noopener">📄 Project report</a> -->
-        <a class="btn primary" href="../index.html#research">See my related research →</a>
+      <p class="lead">A 32-bit multicycle MIPS processor designed in SystemVerilog, verified in Vivado, and implemented on an FPGA.</p>
+      <ul class="tags"><li>SystemVerilog</li><li>Vivado</li><li>FPGA</li><li>Computer architecture</li></ul>
+      <div class="button-row">
+        <!-- Add links here, e.g. a report: <a class="button" href="../files/mips-processor-report.pdf" target="_blank" rel="noopener">Project report (PDF)</a> -->
       </div>
     </section>
 
-    <section class="p-grid">
-      <div class="p-main">
-        <div class="block reveal">
-          <h2>Overview</h2>
-          <p>For Computing Hardware, I built a working MIPS processor from the ground up. Rather than doing everything in a single clock cycle, a multicycle design splits each instruction into steps, so hardware like the ALU and memory can be reused across steps and each cycle can be shorter.</p>
-          <p>I wrote the design in SystemVerilog, simulated and debugged it in Vivado, and implemented it on an FPGA.</p>
-        </div>
+    <!-- Cover image: images/mips.jpg (datapath diagram) -->
+    <section class="project-hero">
+      <a href="../images/mips.jpg" target="_blank" rel="noopener"><figure class="media wide fit"><img src="../images/mips.jpg" alt="Datapath diagram of the multicycle MIPS processor" /></figure></a>
+      <figcaption>Datapath diagram (click to enlarge)</figcaption>
+    </section>
 
-        <div class="block reveal">
-          <h2>Try it: one instruction, step by step</h2>
-          <p>A multicycle processor runs each instruction through these stages. Click through them:</p>
-          <div class="stages">
-            <button class="stage active" data-stage="fetch">1 · Fetch</button>
-            <button class="stage" data-stage="decode">2 · Decode</button>
-            <button class="stage" data-stage="execute">3 · Execute</button>
-            <button class="stage" data-stage="memory">4 · Memory</button>
-            <button class="stage" data-stage="writeback">5 · Writeback</button>
-          </div>
-          <div class="stage-desc" id="stageDesc"><b>Fetch.</b> The program counter sends an address to instruction memory, the instruction is read into the instruction register, and the PC moves to the next instruction.</div>
-        </div>
+    <section class="project-body">
+      <!-- ============================== WRITE-UP ============================== -->
+      <!-- Add, remove, or rename sections freely. Use <h2> for headings,
+           <p> for paragraphs, and <ul><li> for bullet lists. -->
+      <article class="writeup">
+        <h2>Overview</h2>
+        <p>I designed and implemented a 32-bit multicycle MIPS processor in SystemVerilog that supports 23 instructions: R-type arithmetic and logic operations, I-type immediate operations, branches (<code>beq</code>, <code>bne</code>), jumps (<code>j</code>, <code>jal</code>, <code>jr</code>), loads and stores (<code>lw</code>, <code>sw</code>), and <code>nop</code>.</p>
+        <p>I verified functionality through simulation tests, then synthesized the design in Vivado for deployment on an FPGA.</p>
 
-        <div class="block reveal">
-          <h2>What I worked with</h2>
-          <ul class="ticks">
-            <li><b>SystemVerilog</b> for the datapath and control logic</li>
-            <li><b>Vivado</b> for simulation, waveform debugging, and synthesis</li>
-            <li><b>FPGA</b> hardware to run the design for real</li>
-          </ul>
-          <!-- ADD MORE: paste a new <li> above for the instructions you support, your control FSM, testing approach, etc. -->
-        </div>
+        <h2>Design</h2>
+        <p>The processor is split into a control unit and a datapath. The control unit is a 16-state finite state machine that steps each instruction through fetch, decode, execute, memory access, and write-back, generating the control signals for each cycle.</p>
+        <p>The datapath includes a register file, a shared instruction/data memory, and an ALU, along with internal registers and multiplexers to hold values between cycles.</p>
 
-        <div class="block reveal">
-          <h2>Gallery</h2>
-          <div class="gallery">
-            <figure class="shot"><img src="../images/mips-1.jpg" alt="Datapath diagram" onerror="this.closest('figure').remove()" /><figcaption>Datapath diagram</figcaption></figure>
-            <figure class="shot"><img src="../images/mips-2.jpg" alt="Simulation waveform" onerror="this.closest('figure').remove()" /><figcaption>Vivado simulation waveform</figcaption></figure>
-            <figure class="shot"><img src="../images/mips-3.jpg" alt="FPGA demo" onerror="this.closest('figure').remove()" /><figcaption>Running on the FPGA</figcaption></figure>
-          </div>
-          <!-- For a demo video: <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
-        </div>
-      </div>
 
-      <aside class="facts reveal">
-        <h3>Project facts</h3>
+        <!-- Optional demo video (replace VIDEO_ID with your YouTube video id):
+        <h2>Demo</h2>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo video" allowfullscreen></iframe></div>
+        -->
+      </article>
+
+      <!-- ============================ PROJECT FACTS ============================ -->
+      <aside class="facts">
         <dl>
-          <dt>Course</dt><dd>Computing Hardware (CS 1410)</dd>
-          <dt>Semester</dt><dd>Fall 2026</dd>
-          <dt>Architecture</dt><dd>MIPS, multicycle</dd>
-          <dt>Tools</dt><dd>SystemVerilog, Vivado, FPGA</dd>
+          <dt class="label">Course</dt><dd>CS 1410 / ECE 141: Computing Hardware</dd>
+          <dt class="label">Date</dt><dd>Fall 2026</dd>
+          <dt class="label">Tools</dt><dd>SystemVerilog, Vivado, FPGA</dd>
         </dl>
       </aside>
     </section>
 
-    <nav class="pn">
-      <a href="nand2tetris.html"><span>← Previous</span>Ground-Up Computer</a>
-      <a href="piano-man.html" class="next"><span>Next →</span>Tempo Tiles</a>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="nand2tetris.html"><span>&larr; Previous</span>Nand2Tetris: General-Purpose Computer</a>
+      <a class="next" href="piano-man.html"><span>Next &rarr;</span>Piano Man</a>
     </nav>
   </main>
 
-  <footer>© <span id="year"></span> Sophia Hwang</footer>
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span class="year"></span></span>
+  </footer>
+
   <script src="../script.js"></script>
 </body>
 </html>

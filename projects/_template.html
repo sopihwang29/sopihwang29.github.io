@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Title | Sophia Hwang</title>
+  <meta name="description" content="One sentence describing what the project is and what it does." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<!--
+  TEMPLATE FOR A NEW PROJECT PAGE
+  1. Copy this file and rename it, e.g. projects/my-project.html
+  2. Replace every placeholder below ("project-name" is used for image filenames).
+  3. Add a matching card to the Projects section of index.html.
+-->
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Sophia Hwang</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="nav-btn" href="../files/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================ PROJECT HEADER ============================ -->
+    <section class="project-header">
+      <a class="back" href="../index.html#projects">&larr; All projects</a>
+      <p class="label">Month Year · Course or Context</p>
+      <h1>Project Title</h1>
+      <p class="lead">One sentence describing what the project is and what it does.</p>
+      <ul class="tags"><li>Skill</li><li>Tool</li><li>Language</li></ul>
+      <div class="button-row">
+        <a class="button" href="https://github.com/sopihwang29/REPO_NAME" target="_blank" rel="noopener">View on GitHub</a>
+        <!-- Add links here, e.g. a report: <a class="button" href="../files/_template-report.pdf" target="_blank" rel="noopener">Project report (PDF)</a> -->
+      </div>
+    </section>
+
+    <!-- Cover image: save as images/project-name.jpg -->
+    <section class="project-hero">
+      <figure class="media wide"><img src="../images/project-name.jpg" alt="Project Title" /></figure>
+    </section>
+
+    <section class="project-body">
+      <!-- ============================== WRITE-UP ============================== -->
+      <!-- Add, remove, or rename sections freely. Use <h2> for headings,
+           <p> for paragraphs, and <ul><li> for bullet lists. -->
+      <article class="writeup">
+        <h2>Overview</h2>
+        <p>[What the project is, why you built it, and your role.]</p>
+
+        <h2>Design</h2>
+        <p>[How you approached the problem: key design decisions, architecture, diagrams.]</p>
+
+
+        <h2>Gallery</h2>
+        <!-- Save photos as images/project-name-1.jpg, -2.jpg, ... Copy a <figure> to add more. -->
+        <div class="gallery">
+          <figure>
+            <div class="media"><img src="../images/project-name-1.jpg" alt="Caption" /></div>
+            <figcaption>Caption</figcaption>
+          </figure>
+          <figure>
+            <div class="media"><img src="../images/project-name-2.jpg" alt="Caption" /></div>
+            <figcaption>Caption</figcaption>
+          </figure>
+          <figure>
+            <div class="media"><img src="../images/project-name-3.jpg" alt="Caption" /></div>
+            <figcaption>Caption</figcaption>
+          </figure>
+        </div>
+
+        <!-- Optional demo video (replace VIDEO_ID with your YouTube video id):
+        <h2>Demo</h2>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo video" allowfullscreen></iframe></div>
+        -->
+      </article>
+
+      <!-- ============================ PROJECT FACTS ============================ -->
+      <aside class="facts">
+        <dl>
+          <dt class="label">Course</dt><dd>Course name</dd>
+          <dt class="label">Date</dt><dd>Month Year</dd>
+          <dt class="label">Team</dt><dd>Solo / team of N</dd>
+          <dt class="label">Tools</dt><dd>Tools and languages</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <nav class="project-nav" aria-label="More projects">
+      <a href="PREVIOUS-PROJECT.html"><span>&larr; Previous</span>Previous project</a>
+      <a class="next" href="NEXT-PROJECT.html"><span>Next &rarr;</span>Next project</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span class="year"></span></span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,96 +1,133 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blue">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nand2Tetris: General Purpose Computer | Sophia Hwang</title>
-  <meta name="description" content="Built a modern computer's hardware platform and software stack starting from a single NAND gate." />
+  <title>Nand2Tetris: General-Purpose Computer | Sophia Hwang</title>
+  <meta name="description" content="A working computer built from a single NAND gate: hardware in HDL, an assembler, VM translator, and compiler in Python, and an operating system in Jack." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="nav">
-    <a href="../index.html" class="logo">sophia<span>.</span></a>
-    <nav>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Sophia Hwang</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
       <a href="../index.html#projects">Projects</a>
-      <a href="../index.html#research">Research</a>
-      <a href="../index.html#courses">Courses</a>
-      <a href="../index.html#beyond">Beyond the lab</a>
       <a href="../index.html#contact">Contact</a>
+      <a class="nav-btn" href="../files/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
-    <button id="themeToggle" class="toggle" aria-label="Switch theme">
-      <span class="dot"></span><span class="label">blue</span>
-    </button>
   </header>
 
-  <main class="project-page">
-    <section class="p-hero">
-      <a class="back" href="../index.html#projects">← All projects</a>
-      <div class="p-banner t-d">
-        <img src="../images/nand2tetris.jpg" alt="" onerror="this.remove()" />
-        <span class="emoji">💾</span>
-      </div>
-      <p class="meta">Sep 2023 – Jun 2024 · Nand2Tetris · Computer Systems</p>
-      <h1>Ground-Up Computer</h1>
-      <p class="lead">I built a general-purpose computer's hardware platform and software stack, starting from a single NAND logic gate.</p>
-      <div class="tags"><span>Hack Assembly</span><span>Jack</span><span>Python</span></div>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/sopihwang29/nand2tetris" target="_blank" rel="noopener">View on GitHub</a>
+  <main>
+    <!-- ============================ PROJECT HEADER ============================ -->
+    <section class="project-header">
+      <a class="back" href="../index.html#projects">&larr; All projects</a>
+      <p class="label">September 2023 – June 2024 · Advanced Computer Science: Computing Systems</p>
+      <h1>Nand2Tetris: General-Purpose Computer</h1>
+      <p class="lead">A working computer built up from a single NAND gate: the hardware, an assembler, a virtual machine, a compiler, an operating system, and a game that runs on top of all of it.</p>
+      <ul class="tags"><li>HDL</li><li>Hack Assembly</li><li>Python</li><li>Jack</li></ul>
+      <div class="button-row">
+        <a class="button" href="https://github.com/sopihwang29/nand2tetris" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </section>
 
-    <section class="p-grid">
-      <div class="p-main">
-        <div class="block reveal">
-          <h2>Overview</h2>
-          <p>Nand2Tetris builds a modern computer from first principles. Starting with a single NAND gate, I worked up through the hardware platform and then the software stack on top of it, using Hack Assembly, Jack, and Python.</p>
-        </div>
+    <!-- Cover: a real frame of my jumping game running on the Hack computer -->
+    <section class="project-hero">
+      <figure class="media wide screen"><img src="../images/nand2tetris.png" alt="The Hack computer's 512 by 256 screen running my jumping game: instructions and score at the top, the player mid-jump, and two pi-shaped obstacles" /></figure>
+    </section>
 
-        <div class="block reveal">
-          <h2>The stack, layer by layer</h2>
-          <div class="layers">
-            <div class="layer"><b>Logic gates</b><span>From NAND to every other gate</span></div>
-            <div class="layer"><b>Arithmetic &amp; memory</b><span>ALU, registers, RAM</span></div>
-            <div class="layer"><b>CPU &amp; computer</b><span>The Hack computer architecture</span></div>
-            <div class="layer"><b>Assembler</b><span>Hack Assembly to machine code</span></div>
-            <div class="layer"><b>Compiler &amp; OS</b><span>The Jack language and its libraries</span></div>
+    <section class="project-body">
+      <!-- ============================== WRITE-UP ============================== -->
+      <article class="writeup">
+        <h2>Overview</h2>
+        <p>Over twelve projects, I built a general-purpose computer from first principles, following <i>The Elements of Computing Systems</i> by Noam Nisan and Shimon Schocken. I did this in my junior year of high school through my course Advanced Computer Science: Computing Systems.</p>
+        <p>Each layer is built only from the one below it. The hardware is written in HDL starting from the NAND gate, the assembler, VM translator, and compiler are written in Python, and the operating system is written in Jack. The cover image is from a game I made in Jack based on Google's no-internet dinosaur game, where a person jumps over pi symbols.</p>
+
+        <h2>What I built</h2>
+        <ul>
+          <li><b>Logic gates:</b> Not, And, Or, Xor, Mux, DMux, and their 16-bit and multi-way versions, all from NAND</li>
+          <li><b>Arithmetic:</b> half adder, full adder, 16-bit adder, incrementer, and the ALU</li>
+          <li><b>Memory:</b> a 1-bit register up to 16K of RAM, plus the program counter</li>
+          <li><b>Computer:</b> the Hack CPU, memory map (screen and keyboard), and the full computer</li>
+          <li><b>Assembly programs:</b> multiplication and an interactive screen fill, written in Hack assembly</li>
+          <li><b>Assembler:</b> two passes, a symbol table, and translation to 16-bit machine code</li>
+          <li><b>VM translator:</b> stack arithmetic, memory segments, branching, function calls, and bootstrap code</li>
+          <li><b>Compiler:</b> a tokenizer, a recursive-descent parser, symbol tables, and VM code generation for Jack</li>
+          <li><b>Operating system:</b> Math, Memory, Screen, Output, Keyboard, String, Array, and Sys</li>
+          <li><b>Game:</b> a side-scrolling jumping game in Jack, inspired by Google's dinosaur game</li>
+        </ul>
+
+        <h2>Design</h2>
+        <p>The software is a chain of translators. A Jack statement is compiled to stack-based VM code, the VM code is translated to Hack assembly, and the assembly is turned into binary that the CPU runs. Here is one line from my game at each stage, as my tools produce it:</p>
+
+        <div class="trace">
+          <div>
+            <p class="label">Jack</p>
+<pre>let location =
+  location - 32;</pre>
           </div>
-          <p>This project is what first got me excited about computer architecture, and it led directly into the MIPS processor I built in Computing Hardware.</p>
-        </div>
-
-        <div class="block reveal">
-          <h2>Gallery</h2>
-          <div class="gallery">
-            <figure class="shot"><img src="../images/nand2tetris-1.jpg" alt="Hardware simulator" onerror="this.closest('figure').remove()" /><figcaption>Hardware simulator</figcaption></figure>
-            <figure class="shot"><img src="../images/nand2tetris-2.jpg" alt="Running Jack program" onerror="this.closest('figure').remove()" /><figcaption>A Jack program running</figcaption></figure>
+          <div>
+            <p class="label">VM (compiler)</p>
+<pre>push this 0
+push constant 32
+sub
+pop this 0</pre>
+          </div>
+          <div>
+            <p class="label">Hack (sub only)</p>
+<pre>@SP     <span>0000000000000000</span>
+AM=M-1  <span>1111110010101000</span>
+D=M     <span>1111110000010000</span>
+@SP     <span>0000000000000000</span>
+A=M-1   <span>1111110010100000</span>
+M=M-D   <span>1111000111001000</span></pre>
           </div>
         </div>
-      </div>
+        <p class="trace-note">That one line becomes 4 VM commands and 35 machine instructions.</p>
 
-      <aside class="facts reveal">
-        <h3>Project facts</h3>
+        <p>In the game, the player and obstacles are 16×16 sprites written straight into screen memory with <code>Memory.poke</code>, one 16-bit word per row. Each game cycle shifts the obstacles one word (16 pixels) to the left. A jump moves the player up one pixel row at a time, checking for collisions at every step. The score goes up after each jump that clears an obstacle.</p>
+
+        <h2>Gallery</h2>
+        <div class="gallery">
+          <figure>
+            <a href="../images/nand2tetris-1.png" target="_blank" rel="noopener"><div class="media screen"><img src="../images/nand2tetris-1.png" alt="Close-up of the screen pixels: the player jumping over a pi-shaped obstacle" /></div></a>
+            <figcaption>Mid-jump, at pixel scale</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/nand2tetris-2.png" target="_blank" rel="noopener"><div class="media screen"><img src="../images/nand2tetris-2.png" alt="Four 16 by 16 pixel sprites on a grid: two running frames, a jumping frame, and the obstacle" /></div></a>
+            <figcaption>Sprites: two run frames, jump, obstacle</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ============================ PROJECT FACTS ============================ -->
+      <aside class="facts">
         <dl>
-          <dt>Timeline</dt><dd>September 2023 – June 2024</dd>
-          <dt>Type</dt><dd>Computer systems</dd>
-          <dt>Languages</dt><dd>Hack Assembly, Jack, Python</dd>
-          <dt>Links</dt>
-          <dd><a href="https://github.com/sopihwang29/nand2tetris" target="_blank" rel="noopener">GitHub repository</a></dd>
+          <dt class="label">Course</dt><dd>Advanced Computer Science: Computing Systems (high school)</dd>
+          <dt class="label">Date</dt><dd>September 2023 – June 2024</dd>
+          <dt class="label">Textbook</dt><dd><i>The Elements of Computing Systems</i>, Nisan and Schocken</dd>
+          <dt class="label">Languages</dt><dd>HDL, Hack Assembly, Python, Jack</dd>
+          <dt class="label">Code</dt><dd><a href="https://github.com/sopihwang29/nand2tetris" target="_blank" rel="noopener">GitHub repository</a></dd>
         </dl>
       </aside>
     </section>
 
-    <nav class="pn">
-      <a href="matcha-brewer.html"><span>← Previous</span>Matcha Brewer</a>
-      <a href="mips-processor.html" class="next"><span>Next →</span>Multicycle MIPS Processor</a>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="matcha-brewer.html"><span>&larr; Previous</span>Matcha Brewer</a>
+      <a class="next" href="mips-processor.html"><span>Next &rarr;</span>Multicycle MIPS Processor</a>
     </nav>
   </main>
 
-  <footer>© <span id="year"></span> Sophia Hwang</footer>
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span class="year"></span></span>
+  </footer>
+
   <script src="../script.js"></script>
 </body>
 </html>

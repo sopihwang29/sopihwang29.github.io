@@ -1,97 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blue">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matcha Brewer | Sophia Hwang</title>
-  <meta name="description" content="A full-stack website where users log matcha drink creations, play a whisking game, and complete missions." />
+  <meta name="description" content="A full-stack website for logging drink creations, playing a whisking game, and completing missions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="nav">
-    <a href="../index.html" class="logo">sophia<span>.</span></a>
-    <nav>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Sophia Hwang</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
       <a href="../index.html#projects">Projects</a>
-      <a href="../index.html#research">Research</a>
-      <a href="../index.html#courses">Courses</a>
-      <a href="../index.html#beyond">Beyond the lab</a>
       <a href="../index.html#contact">Contact</a>
+      <a class="nav-btn" href="../files/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
-    <button id="themeToggle" class="toggle" aria-label="Switch theme">
-      <span class="dot"></span><span class="label">blue</span>
-    </button>
   </header>
 
-  <main class="project-page">
-    <section class="p-hero">
-      <a class="back" href="../index.html#projects">← All projects</a>
-      <div class="p-banner t-c">
-        <img src="../images/matcha.jpg" alt="" onerror="this.remove()" />
-        <span class="emoji">🍵</span>
-      </div>
-      <p class="meta">Nov – Dec 2025 · Introduction to Computer Science Final Project</p>
+  <main>
+    <!-- ============================ PROJECT HEADER ============================ -->
+    <section class="project-header">
+      <a class="back" href="../index.html#projects">&larr; All projects</a>
+      <p class="label">November – December 2025 · CS 50: Introduction to Computer Science</p>
       <h1>Matcha Brewer</h1>
-      <p class="lead">A website where you can log new drink creations, play a whisking game, and complete missions.</p>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>Python</span><span>JavaScript</span><span>SQL</span><span>Jinja</span></div>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/sopihwang29/Matcha-Brewer" target="_blank" rel="noopener">View on GitHub</a>
-        <!-- If you deploy it: <a class="btn ghost" href="LIVE_DEMO_URL" target="_blank" rel="noopener">Live demo</a> -->
+      <p class="lead">A full-stack website for logging drink creations, playing a whisking game, and completing missions.</p>
+      <ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML/CSS</li><li>Jinja</li></ul>
+      <div class="button-row">
+        <a class="button" href="https://github.com/sopihwang29/Matcha-Brewer" target="_blank" rel="noopener">View on GitHub</a>
+        <!-- Add links here, e.g. a report: <a class="button" href="../files/matcha-brewer-report.pdf" target="_blank" rel="noopener">Project report (PDF)</a> -->
       </div>
     </section>
 
-    <section class="p-grid">
-      <div class="p-main">
-        <div class="block reveal">
-          <h2>Overview</h2>
-          <p>Matcha Brewer is my final project for Introduction to Computer Science (CS50). It's a full-stack web app for matcha lovers, built with HTML, CSS, Python, JavaScript, SQL, and Jinja templates.</p>
-        </div>
+    <!-- Demo video (hidden for now). To show a video, uncomment this and put the YouTube id after /embed/
+    <section class="project-hero">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Matcha Brewer demo video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    </section>
+    -->
 
-        <div class="block reveal">
-          <h2>Features</h2>
-          <ul class="ticks">
-            <li><b>User accounts:</b> log in to keep your own drink history</li>
-            <li><b>Drink log:</b> record new matcha creations</li>
-            <li><b>Whisking game:</b> an interactive mini-game built in JavaScript</li>
-            <li><b>Missions:</b> challenges for users to complete</li>
-          </ul>
-          <!-- ADD MORE: paste more <li> items above, or add a block about the database design and what you learned. -->
-        </div>
+    <section class="project-body">
+      <!-- ============================== WRITE-UP ============================== -->
+      <!-- Add, remove, or rename sections freely. Use <h2> for headings,
+           <p> for paragraphs, and <ul><li> for bullet lists. -->
+      <article class="writeup">
+        <h2>Overview</h2>
+        <p>Matcha Brewer is my final project for Introduction to Computer Science (CS 50): a full-stack web app built with Python, JavaScript, SQL, HTML/CSS, and Jinja templates.</p>
 
-        <div class="block reveal">
-          <h2>Gallery</h2>
-          <div class="gallery">
-            <figure class="shot"><img src="../images/matcha-1.jpg" alt="Matcha Brewer home page" onerror="this.closest('figure').remove()" /><figcaption>Home page</figcaption></figure>
-            <figure class="shot"><img src="../images/matcha-2.jpg" alt="Whisking game" onerror="this.closest('figure').remove()" /><figcaption>Whisking game</figcaption></figure>
-            <figure class="shot"><img src="../images/matcha-3.jpg" alt="Missions page" onerror="this.closest('figure').remove()" /><figcaption>Missions</figcaption></figure>
-          </div>
-        </div>
-      </div>
+        <h2>Features</h2>
+        <ul>
+          <li><b>Accounts:</b> register, log in, and log out, with each user's drinks, scores, and missions stored in a SQLite database. Usernames must be unique.</li>
+          <li><b>Home page:</b> a profile card showing how many drinks you've logged, how many missions you've completed, and your highest whisking score. It updates whenever any of those change. You can pick from six profile pictures, using a form that JavaScript shows and hides.</li>
+          <li><b>Matcha Tracker:</b> a form for logging a new drink: its name, matcha or hojicha, the powder brand, the drink base, and a card color. Milk, sweetener, other ingredients, and comments are optional. The color picker turns radio buttons into round swatches, and the selected one gets a green outline.</li>
+          <li><b>Logged Creations:</b> every drink appears as a color-coded card with Edit, Delete, and Whisk buttons. Edit opens the same form with the card's current details already filled in.</li>
+          <li><b>Whisking Station:</b> a timing game. A pointer slides back and forth across a bar that runs from red at the edges to green in the middle, and you press Stop Whisk as close to the center as you can. JavaScript works out where the pointer stopped and turns that into a mixing-quality percentage, and Redo resets the game. If you start from a drink card, the drink's name appears and you can save your score onto that card.</li>
+          <li><b>Matcha Missions:</b> challenges to visit cafes around Massachusetts and try a matcha treat. Cards are colored by difficulty (green, yellow, or red) based on how far the cafe is from Harvard Yard. Each mission goes from Not Started to Active to Completed. To finish one, you rate the cafe out of five stars and leave a comment. Completed missions are locked.</li>
+        </ul>
 
-      <aside class="facts reveal">
-        <h3>Project facts</h3>
+        <!-- Design section (hidden until written):
+        <h2>Design</h2>
+        <p>How it works: routes, database tables, the JavaScript game.</p>
+        -->
+
+
+        <h2>Gallery</h2>
+        <!-- Add screenshots as images/matcha-4.jpg, ... by copying the first <figure>.
+             The video tile plays the YouTube video in place when clicked. -->
+        <div class="gallery">
+          <figure>
+            <a href="../images/matcha-1.jpg" target="_blank" rel="noopener"><div class="media"><img src="../images/matcha-1.jpg" alt="Logged Creations page with drink cards" /></div></a>
+            <figcaption>Logged creations</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/matcha-2.jpg" target="_blank" rel="noopener"><div class="media"><img src="../images/matcha-2.jpg" alt="The whisking game" /></div></a>
+            <figcaption>Whisking Station game</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/matcha-3.jpg" target="_blank" rel="noopener"><div class="media"><img src="../images/matcha-3.jpg" alt="Matcha Missions page" /></div></a>
+            <figcaption>Matcha Missions</figcaption>
+          </figure>
+          <figure>
+            <a class="media video-tile" href="https://youtu.be/8ujk2wNIxxk" data-video="8ujk2wNIxxk" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true"></span>
+              <span class="video-tile-label">Watch the demo</span>
+            </a>
+            <figcaption>Demo video</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ============================ PROJECT FACTS ============================ -->
+      <aside class="facts">
         <dl>
-          <dt>Timeline</dt><dd>November – December 2025</dd>
-          <dt>Course</dt><dd>Introduction to Computer Science</dd>
-          <dt>Stack</dt><dd>HTML, CSS, Python, JavaScript, SQL, Jinja</dd>
-          <dt>Links</dt>
-          <dd><a href="https://github.com/sopihwang29/Matcha-Brewer" target="_blank" rel="noopener">GitHub repository</a></dd>
+          <dt class="label">Course</dt><dd>CS 50: Introduction to Computer Science</dd>
+          <dt class="label">Date</dt><dd>November – December 2025</dd>
+          <dt class="label">Stack</dt><dd>Python, JavaScript, SQL, HTML/CSS, Jinja</dd>
+          <dt class="label">Code</dt><dd><a href="https://github.com/sopihwang29/Matcha-Brewer" target="_blank" rel="noopener">GitHub repository</a></dd>
         </dl>
       </aside>
     </section>
 
-    <nav class="pn">
-      <a href="robot.html"><span>← Previous</span>ClimbBot</a>
-      <a href="nand2tetris.html" class="next"><span>Next →</span>Ground-Up Computer</a>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="robot.html"><span>&larr; Previous</span>Robo Rudolph: ES51 Turf Wars Robot</a>
+      <a class="next" href="nand2tetris.html"><span>Next &rarr;</span>Nand2Tetris: General-Purpose Computer</a>
     </nav>
   </main>
 
-  <footer>© <span id="year"></span> Sophia Hwang</footer>
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span class="year"></span></span>
+  </footer>
+
   <script src="../script.js"></script>
 </body>
 </html>

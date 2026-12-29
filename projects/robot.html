@@ -1,96 +1,145 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blue">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Robo Rudolph: ES51 Turf Wars Robot | Sophia Hwang</title>
-  <meta name="description" content="A SolidWorks-designed robot that climbs inclines, picks up objects, and places them on platforms." />
+  <meta name="description" content="A robot designed in SolidWorks to climb inclines, pick up objects, and place them on platforms to score points." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="nav">
-    <a href="../index.html" class="logo">sophia<span>.</span></a>
-    <nav>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">Sophia Hwang</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
       <a href="../index.html#projects">Projects</a>
-      <a href="../index.html#research">Research</a>
-      <a href="../index.html#courses">Courses</a>
-      <a href="../index.html#beyond">Beyond the lab</a>
       <a href="../index.html#contact">Contact</a>
+      <a class="nav-btn" href="../files/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
-    <button id="themeToggle" class="toggle" aria-label="Switch theme">
-      <span class="dot"></span><span class="label">blue</span>
-    </button>
   </header>
 
-  <main class="project-page">
-    <section class="p-hero">
-      <a class="back" href="../index.html#projects">← All projects</a>
-      <div class="p-banner t-b">
-        <img src="../images/robot.jpg" alt="" onerror="this.remove()" />
-        <span class="emoji">🤖</span>
-      </div>
-      <p class="meta">Sep – Dec 2025 · Computer Aided Machine Design</p>
+  <main>
+    <!-- ============================ PROJECT HEADER ============================ -->
+    <section class="project-header">
+      <a class="back" href="../index.html#projects">&larr; All projects</a>
+      <p class="label">September – December 2025 · ES 51: Computer Aided Machine Design</p>
       <h1>Robo Rudolph: ES51 Turf Wars Robot</h1>
-      <p class="lead">A robot designed in SolidWorks that traverses inclines, picks up different objects, and places them on platforms to score points.</p>
-      <div class="tags"><span>SolidWorks</span><span>CAD</span><span>Mechanical Design</span></div>
-      <div class="cta">
-        <a class="btn primary" href="../reports/robot-report.pdf" target="_blank" rel="noopener">📄 Read the project report</a>
-        <!-- When you make a repo: <a class="btn ghost" href="https://github.com/sopihwang29/REPO_NAME" target="_blank" rel="noopener">View on GitHub</a> -->
+      <p class="lead">A robot designed in SolidWorks to climb inclines, pick up objects, and place them on platforms to score points.</p>
+      <ul class="tags"><li>SolidWorks</li><li>CAD</li><li>Mechanical design</li></ul>
+      <div class="button-row">
       </div>
     </section>
 
-    <section class="p-grid">
-      <div class="p-main">
-        <div class="block reveal">
-          <h2>Overview</h2>
-          <p>For Computer Aided Machine Design, I designed a robot in SolidWorks to compete in a points-based challenge. It had to drive up inclines, pick up different objects, and place them on different platforms to score.</p>
+    <!-- Cover image: images/robot.jpg (built robot + CAD side view, 16:9) -->
+    <section class="project-hero">
+      <figure class="media wide"><img src="../images/robot.jpg" alt="Built Robo Rudolph next to its SolidWorks side view" /></figure>
+    </section>
+
+    <section class="project-body">
+      <!-- ============================== WRITE-UP ============================== -->
+      <!-- Add, remove, or rename sections freely. Use <h2> for headings,
+           <p> for paragraphs, and <ul><li> for bullet lists. -->
+      <article class="writeup">
+
+        <h2>Overview</h2>
+        <p>For Computer Aided Machine Design (ES 51), my team, The Jolly Elves, designed Robo Rudolph in SolidWorks to compete in a points-based Turf Wars challenge. Our robot had to drive up different inclines, travel across a turf field, pick up different objects, and place them on platforms to score.</p>
+
+        <h2>Requirements</h2>
+        <ul>
+          <li><b>Field:</b> drive across turf and climb 15° and 30° inclines</li>
+          <li><b>Objects:</b> pick up tennis balls, 2 in wooden cubes, and a larger red ball (the heaviest, at about 1.2 N)</li>
+          <li><b>Scoring:</b> place objects on three platforms of increasing height; the second platform is about 16 in high</li>
+          <li><b>Size:</b> start each match inside an 11 × 11 × 11 in box</li>
+          <li><b>Actuators:</b> at most six, with no more than three DC motors and 9 A total current draw</li>
+        </ul>
+        <p>We designed Robo Rudolph to reach only the first two platforms, focusing on cubes and tennis balls. That capped how many points we could earn in a single round, but it kept the arm and claw compact enough to fit in the starting box and reliable enough to score in every round.</p>
+
+        <h2>Design</h2>
+        <p>We compared three concepts with a weighted Pugh matrix and chose Robo Rudolph for its feasibility, stability, and mobility on ramps. The robot has three main assemblies:</p>
+        <ul>
+          <li><strong>Drivetrain:</strong> rear-wheel drive with two gearboxes (3:1) and cast silicone wheels, sized to climb the 15° and 30° ramps.</li>
+          <li><strong>Lifting arm:</strong> a four-bar linkage driven through a 2.5:1 belt and pulley, which keeps the claw parallel to the ground and reaches the second shelf (about 16 inches).</li>
+          <li><strong>Claw:</strong> servo-driven, with molded Ecoflex silicone grips to keep irregular objects from slipping.</li>
+        </ul>
+        <p>Parts were laser-cut from acrylic, 3D-printed in PLA, and lathed from aluminum hex rod. The full analysis, including torque calculations and the bill of materials, is in the <a href="../files/robo-rudolph-report.pdf" target="_blank" rel="noopener">final report</a>.</p>
+
+
+        <!-- Report card: links to the PDF in files/. Copy this block to other project pages. -->
+        <a class="doc-card" href="../files/robo-rudolph-report.pdf" target="_blank" rel="noopener">
+          <span class="doc-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4h17l9 9v31H12z"/><path d="M29 4v9h9"/><path d="M18 24h14M18 30h14M18 36h9"/></svg>
+            <span>PDF</span>
+          </span>
+          <span class="doc-text">
+            <span class="doc-title">Robo Rudolph Final Report</span>
+          </span>
+          <span class="doc-open">Open report</span>
+        </a>
+
+        <h2>Gallery</h2>
+        <!-- Gallery images are all 4:3 (1200x900). Copy a <figure> to add more. -->
+        <div class="gallery">
+          <figure>
+            <a href="../images/robot-1.png" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-1.png" alt="SolidWorks side view of Robo Rudolph" /></div></a>
+            <figcaption>CAD side view</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/robot-2.png" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-2.png" alt="SolidWorks top view of Robo Rudolph" /></div></a>
+            <figcaption>CAD top view</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/robot-3.png" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-3.png" alt="Exploded view drawing of Robo Rudolph" /></div></a>
+            <figcaption>Exploded view drawing</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/robot-4.png" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-4.png" alt="Multi-view drawing of Robo Rudolph" /></div></a>
+            <figcaption>Final assembly drawing</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/robot-5.png" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-5.png" alt="Early hand-drawn concept sketch" /></div></a>
+            <figcaption>Early concept sketch</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/robot-6.jpg" target="_blank" rel="noopener"><div class="media"><img src="../images/robot-6.jpg" alt="Robo Rudolph placing a tennis ball on the second shelf" /></div></a>
+            <figcaption>On the competition field</figcaption>
+          </figure>
         </div>
 
-        <div class="block reveal">
-          <h2>What it had to do</h2>
-          <ul class="ticks">
-            <li><b>Traverse inclines</b> without losing traction or stability</li>
-            <li><b>Pick up different objects</b> with a single mechanism</li>
-            <li><b>Place them on platforms</b> at different locations to score points</li>
-          </ul>
-          <!-- ADD MORE: paste more <li> items above, or add a new <div class="block reveal"> about your design process and iterations. -->
-        </div>
 
-        <div class="block reveal">
-          <h2>Gallery</h2>
-          <div class="gallery">
-            <figure class="shot"><img src="../images/robot-1.jpg" alt="ClimbBot CAD render" onerror="this.closest('figure').remove()" /><figcaption>CAD render</figcaption></figure>
-            <figure class="shot"><img src="../images/robot-2.jpg" alt="ClimbBot built" onerror="this.closest('figure').remove()" /><figcaption>The built robot</figcaption></figure>
-            <figure class="shot"><img src="../images/robot-3.jpg" alt="ClimbBot on the course" onerror="this.closest('figure').remove()" /><figcaption>On the course</figcaption></figure>
-          </div>
-        </div>
-      </div>
+        <!-- Optional demo video (replace VIDEO_ID with your YouTube video id):
+        <h2>Demo</h2>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo video" allowfullscreen></iframe></div>
+        -->
+      </article>
 
-      <aside class="facts reveal">
-        <h3>Project facts</h3>
+      <!-- ============================ PROJECT FACTS ============================ -->
+      <aside class="facts">
         <dl>
-          <dt>Timeline</dt><dd>September – December 2025</dd>
-          <dt>Course</dt><dd>Computer Aided Machine Design</dd>
-          <dt>Tools</dt><dd>SolidWorks</dd>
-          <dt>Links</dt>
-          <dd><a href="../reports/robot-report.pdf" target="_blank" rel="noopener">Project report (PDF)</a></dd>
+          <dt class="label">Team</dt><dd>The Jolly Elves</dd>
+          <dt class="label">Course</dt><dd>ES 51: Computer Aided Machine Design</dd>
+          <dt class="label">Date</dt><dd>September – December 2025</dd>
+          <dt class="label">Tools</dt><dd>SolidWorks</dd>
+          <dt class="label">Report</dt><dd><a href="../files/robo-rudolph-report.pdf" target="_blank" rel="noopener">Final report (PDF)</a></dd>
         </dl>
       </aside>
     </section>
 
-    <nav class="pn">
-      <a href="piano-man.html"><span>← Previous</span>Tempo Tiles</a>
-      <a href="matcha-brewer.html" class="next"><span>Next →</span>Matcha Brewer</a>
+    <nav class="project-nav" aria-label="More projects">
+      <a href="piano-man.html"><span>&larr; Previous</span>Piano Man</a>
+      <a class="next" href="matcha-brewer.html"><span>Next &rarr;</span>Matcha Brewer</a>
     </nav>
   </main>
 
-  <footer>© <span id="year"></span> Sophia Hwang</footer>
+  <footer class="site-footer">
+    <span>Sophia Hwang</span>
+    <span>© <span class="year"></span></span>
+  </footer>
+
   <script src="../script.js"></script>
 </body>
 </html>
